@@ -7,6 +7,7 @@ import {MagicButton} from './ui/MagicButton'
 import { FaLocationArrow } from 'react-icons/fa'
 import {FlipWords} from './ui/FlipWords'
 import Image from 'next/image'
+import { ResumeButton } from './ui/ResumeButton'
 
 // Lazy load heavy 3D components
 const Spotlight = dynamic(() => import('./ui/Spotlight').then(mod => ({ default: mod.Spotlight })), {
@@ -50,7 +51,7 @@ const Hero = () => {
         
         <div className='flex flex-col items-center lg:items-start justify-center w-full lg:w-1/2 lg:flex-1'>
             <h2 className='uppercase tracking-widest text-xs text-blue-100 max-w-full text-center lg:text-left mb-4' >
-              Transforming Concepts into Seamless Experiences
+              Agentic AI • RAG • Scalable Backends
             </h2>
             
             <div className="text-center lg:text-left">
@@ -59,20 +60,23 @@ const Hero = () => {
           
             <div className="mt-4 mb-6 h-20 md:h-24"> 
               <FlipWords 
-                words={['Full Stack Developer', 'Competitive Programmer', 'AI & Backend Engineer', 'Tech Explorer']} 
+                words={['AI & Backend Engineer', 'Agentic AI Builder', 'Full Stack Developer', 'Competitive Programmer']} 
                 duration={2000}  
                 className='text-[30px] md:text-5xl lg:text-5xl text-purple font-bold'
               />
             </div>
             
             <p className='text-center lg:text-left md:tracking-wider mb-8 text-sm md:text-lg lg:text-xl text-white-200 max-w-full'>
-              Computer Science Undergrad at IIITDM Jabalpur • Based in Faridabad, Haryana.<br/>
-              Building scalable full-stack applications and exploring high-performance systems.
+              AI &amp; Backend Engineer • B.Tech CSE &apos;26, PDPM IIITDM Jabalpur.<br/>
+              Building production agentic AI systems, RAG pipelines, and scalable backend services.
             </p>
 
-            <a href='#projects' className='w-full flex justify-center lg:justify-start'>
-              <MagicButton title='Explore My Work' icon={<FaLocationArrow/>} position='right'/>
-            </a>
+            <div className='w-full flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4'>
+              <a href='#projects' className='w-full md:w-auto'>
+                <MagicButton title='Explore My Work' icon={<FaLocationArrow/>} position='right'/>
+              </a>
+              <ResumeButton />
+            </div>
         </div>
 
         <div className='relative w-[280px] h-[280px] md:w-[350px] md:h-[350px] lg:w-[400px] lg:h-[400px] mb-10 lg:mb-0 flex-shrink-0'>

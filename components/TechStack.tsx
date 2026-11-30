@@ -1,5 +1,5 @@
 "use client";
-import { stack } from "@/data";
+import { stack, skillGroups } from "@/data";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -12,13 +12,43 @@ export function TechStack() {
       <h1 className="heading text-center mb-10">
         My <span className="text-purple">Tech Stack</span>
       </h1>
-      <p className="text-white-200 text-center mb-16 max-w-2xl px-4">
-        A curated list of technologies and tools I use to build scalable and efficient applications.
+      <p className="text-white-200 text-center mb-12 max-w-2xl px-4">
+        The languages, AI tooling, and backend infrastructure I use to ship agentic AI systems and scalable services.
       </p>
+
+      {/* Categorized skills */}
+      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
+        {skillGroups.map((group, groupIndex) => (
+          <motion.div
+            key={group.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: groupIndex * 0.08, ease: "easeOut" }}
+            className={`rounded-2xl border border-purple/30 bg-gradient-to-br from-purple/10 to-blue-500/10 backdrop-blur-sm p-5 hover:border-purple/60 transition-colors duration-300 ${
+              group.title === "Backend & Databases" ? "lg:row-span-2" : ""
+            }`}
+          >
+            <h3 className={`text-sm font-semibold uppercase tracking-widest mb-4 ${group.accent}`}>
+              {group.title}
+            </h3>
+            <ul className="flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li
+                  key={item}
+                  className="px-3 py-1.5 rounded-lg text-xs sm:text-sm text-neutral-200 bg-[#10132E] border border-white/[0.08] hover:border-purple/60 transition-colors"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
+      </div>
 
       {/* Small Squares Grid */}
       <div className="relative w-full max-w-4xl">
-        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-3 md:gap-4">
+        <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-3 md:gap-4">
           {uniqueStack.map((tech, index) => (
             <motion.div
               key={index}
@@ -44,7 +74,7 @@ export function TechStack() {
                 <div className="absolute inset-0">
                   <Image
                     src={tech}
-                    alt="tech"
+                    alt=""
                     fill
                     className="object-cover group-hover:scale-110 transition-transform duration-300"
                   />

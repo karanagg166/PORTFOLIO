@@ -24,18 +24,12 @@ import {
   FiCalendar
 } from 'react-icons/fi';
 import { codingProfiles, githubOverview } from '@/data';
+import { StatValue, useLeetCodeStats } from './LeetCodeStatsProvider';
 
 interface LiveStatsState {
   cfRating: number;
   cfRank: string;
   cfSolved: number | string;
-  lcRating: number;
-  lcSolved: number;
-  lcEasy: number;
-  lcMed: number;
-  lcHard: number;
-  lcBadge: string;
-  lcTopPercent: number;
   ccRating: number;
   ccStars: string;
   csesSolved: number;
@@ -50,29 +44,23 @@ interface LiveStatsState {
   isLive: boolean;
 }
 
-const CACHE_KEY = 'portfolio_coding_stats';
-const CACHE_TIME_KEY = 'portfolio_coding_stats_time';
+const CACHE_KEY = 'portfolio_coding_stats_v2';
+const CACHE_TIME_KEY = 'portfolio_coding_stats_v2_time';
 const CACHE_DURATION_MS = 60 * 60 * 1000; // 60 minutes cache
 
 const GitHubPRs = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'cp' | 'github'>('all');
+  const { stats: lc, loading: lcLoading } = useLeetCodeStats();
   const [liveStats, setLiveStats] = useState<LiveStatsState>({
     cfRating: 1606,
     cfRank: 'Expert',
-    cfSolved: '800+',
-    lcRating: 1935,
-    lcSolved: 913,
-    lcEasy: 214,
-    lcMed: 596,
-    lcHard: 103,
-    lcBadge: 'Knight',
-    lcTopPercent: 3.73,
+    cfSolved: '810+',
     ccRating: 1624,
     ccStars: '3★',
     csesSolved: 110,
     csesSubmissions: 354,
     gfgScore: 891,
-    gfgSolved: 258,
+    gfgSolved: 255,
     gfgRank: 39,
     gfgStreak: 105,
     ghRepos: 37,
@@ -108,20 +96,13 @@ const GitHubPRs = () => {
           const updated: LiveStatsState = {
             cfRating: data.codeforces?.rating || 1606,
             cfRank: data.codeforces?.rank ? data.codeforces.rank.charAt(0).toUpperCase() + data.codeforces.rank.slice(1) : 'Expert',
-            cfSolved: data.codeforces?.solvedCount ? `${data.codeforces.solvedCount}` : '800+',
-            lcRating: data.leetcode?.rating || 1935,
-            lcSolved: data.leetcode?.totalSolved || 913,
-            lcEasy: data.leetcode?.easySolved || 214,
-            lcMed: data.leetcode?.mediumSolved || 596,
-            lcHard: data.leetcode?.hardSolved || 103,
-            lcBadge: data.leetcode?.badge || 'Knight',
-            lcTopPercent: data.leetcode?.topPercentage || 3.73,
+            cfSolved: data.codeforces?.solvedCount ? `${data.codeforces.solvedCount}` : '810+',
             ccRating: data.codechef?.rating || 1624,
             ccStars: data.codechef?.stars || '3★',
             csesSolved: data.cses?.solved || 110,
             csesSubmissions: data.cses?.submissions || 354,
             gfgScore: data.gfg?.score || 891,
-            gfgSolved: data.gfg?.solved || 258,
+            gfgSolved: data.gfg?.solved || 255,
             gfgRank: data.gfg?.instituteRank || 39,
             gfgStreak: data.gfg?.streak || 105,
             ghRepos: data.github?.publicRepos || 37,
@@ -309,11 +290,11 @@ const GitHubPRs = () => {
                         </div>
                         <div className="min-w-0">
                           <h4 className="text-white font-bold text-base sm:text-lg leading-tight">LeetCode</h4>
-                          <span className="text-xs text-amber-300 font-mono block truncate">@{codingProfiles[1].handle}</span>
+                          <span className="text-xs text-amber-300 font-mono block truncate">@{lc?.username ?? codingProfiles[1].handle}</span>
                         </div>
                       </div>
                       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0 whitespace-nowrap shadow-sm flex items-center gap-1.5">
-                        <FiAward className="text-amber-400" /> {liveStats.lcBadge}
+                        <FiAward className="text-amber-400" /> <StatValue loading={lcLoading} value={lc?.badge} width="5ch" />
                       </span>
                     </div>
 
@@ -321,11 +302,11 @@ const GitHubPRs = () => {
                     <div className="my-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
                       <div className="flex items-baseline justify-between text-xs mb-1">
                         <span className="text-gray-400 uppercase tracking-wider font-mono">Contest Rating</span>
-                        <span className="text-amber-400 font-medium">Top {liveStats.lcTopPercent}% Worldwide</span>
+                        <span className="text-amber-400 font-medium">Top <StatValue loading={lcLoading} value={lc ? `${lc.topPercentage}%` : null} width="4ch" /> Worldwide</span>
                       </div>
                       <div className="text-3xl sm:text-4xl font-extrabold text-white flex items-baseline gap-2">
-                        {liveStats.lcRating}
-                        <span className="text-xs font-normal text-gray-400">pts (Knight)</span>
+                        <StatValue loading={lcLoading} value={lc?.rating} width="4ch" />
+                        <span className="text-xs font-normal text-gray-400">pts (<StatValue loading={lcLoading} value={lc?.badge} width="5ch" />)</span>
                       </div>
                     </div>
 
@@ -333,17 +314,17 @@ const GitHubPRs = () => {
                     <div className="space-y-1.5 mb-4">
                       <div className="flex justify-between text-xs text-gray-300">
                         <span className="font-mono text-gray-400">Total Solved</span>
-                        <span className="font-bold text-white text-sm">{liveStats.lcSolved} Problems</span>
+                        <span className="font-bold text-white text-sm"><StatValue loading={lcLoading} value={lc?.totalSolved} width="3ch" /> Problems</span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center text-xs">
                         <div className="py-1.5 px-2 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 font-medium">
-                          Easy: {liveStats.lcEasy}
+                          Easy: <StatValue loading={lcLoading} value={lc?.easySolved} width="3ch" />
                         </div>
                         <div className="py-1.5 px-2 rounded-lg bg-amber-950/40 border border-amber-500/30 text-amber-400 font-medium">
-                          Med: {liveStats.lcMed}
+                          Med: <StatValue loading={lcLoading} value={lc?.mediumSolved} width="3ch" />
                         </div>
                         <div className="py-1.5 px-2 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-400 font-semibold">
-                          Hard: {liveStats.lcHard}
+                          Hard: <StatValue loading={lcLoading} value={lc?.hardSolved} width="3ch" />
                         </div>
                       </div>
                     </div>
@@ -456,7 +437,7 @@ const GitHubPRs = () => {
                       </div>
                       <div className="text-3xl sm:text-4xl font-extrabold text-white flex items-baseline gap-2">
                         {liveStats.gfgScore}
-                        <span className="text-xs font-normal text-gray-400">pts (Solved 258+)</span>
+                        <span className="text-xs font-normal text-gray-400">pts (Solved {liveStats.gfgSolved}+)</span>
                       </div>
                     </div>
 

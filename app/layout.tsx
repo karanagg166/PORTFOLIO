@@ -16,7 +16,7 @@ const font = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Full Stack Developer, AI Engineer & Competitive Programmer | B.Tech CSE at IIITDM Jabalpur",
+  description: "AI & Backend Engineer building production agentic AI systems, RAG pipelines, and scalable backend services | B.Tech CSE '26, PDPM IIITDM Jabalpur",
   metadataBase: new URL('https://portfolio-kappa-bay-76.vercel.app'),
   icons: {
     icon: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://portfolio-kappa-bay-76.vercel.app',
     title: "Portfolio",
-    description: 'Computer Science Undergrad at IIITDM Jabalpur. Full Stack Developer & Competitive Programmer.',
+    description: "AI & Backend Engineer (B.Tech CSE '26, PDPM IIITDM Jabalpur) building agentic AI systems, RAG pipelines, and scalable backend services.",
     siteName: "Portfolio",
     images: [{ url: '/favicon-512x512.png', width: 512, height: 512, alt: 'Portfolio' }],
   },

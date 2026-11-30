@@ -10,23 +10,9 @@ export async function GET() {
       maxRank: 'expert',
       rating: 1606,
       maxRating: 1606,
-      solvedCount: 801,
+      solvedCount: 810,
       topPercentile: 'Top 5%',
       link: 'https://codeforces.com/profile/KaranCipherKnight',
-      isLive: false,
-    },
-    leetcode: {
-      username: 'aggarwalkaran241',
-      badge: 'Knight',
-      rating: 1935,
-      globalRanking: 31679,
-      topPercentage: 3.73,
-      totalSolved: 913,
-      easySolved: 214,
-      mediumSolved: 596,
-      hardSolved: 103,
-      contestsAttended: 27,
-      link: 'https://leetcode.com/u/aggarwalkaran241',
       isLive: false,
     },
     codechef: {
@@ -52,7 +38,7 @@ export async function GET() {
     gfg: {
       username: 'aggarwalkaran241',
       score: 891,
-      solved: 258,
+      solved: 255,
       instituteRank: 39,
       streak: 105,
       link: 'https://www.geeksforgeeks.org/profile/aggarwalkaran241',
@@ -103,68 +89,6 @@ export async function GET() {
     }
   } catch (err) {
     console.error('CF live fetch error:', err);
-  }
-
-  // 2. Live LeetCode GraphQL Fetch
-  try {
-    const lcRes = await fetch('https://leetcode.com/graphql', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-      },
-      body: JSON.stringify({
-        query: `
-          query getUserProfile($username: String!) {
-            matchedUser(username: $username) {
-              submitStats: submitStatsGlobal {
-                acSubmissionNum {
-                  difficulty
-                  count
-                }
-              }
-            }
-            userContestRanking(username: $username) {
-              attendedContestsCount
-              rating
-              globalRanking
-              topPercentage
-              badge {
-                name
-              }
-            }
-          }
-        `,
-        variables: { username: 'aggarwalkaran241' },
-      }),
-      next: { revalidate: 3600 },
-    });
-
-    if (lcRes.ok) {
-      const lcData = await lcRes.json();
-      const matched = lcData.data?.matchedUser;
-      const contest = lcData.data?.userContestRanking;
-
-      if (matched?.submitStats?.acSubmissionNum) {
-        matched.submitStats.acSubmissionNum.forEach((item: { difficulty: string; count: number }) => {
-          if (item.difficulty === 'All') stats.leetcode.totalSolved = item.count;
-          if (item.difficulty === 'Easy') stats.leetcode.easySolved = item.count;
-          if (item.difficulty === 'Medium') stats.leetcode.mediumSolved = item.count;
-          if (item.difficulty === 'Hard') stats.leetcode.hardSolved = item.count;
-        });
-      }
-
-      if (contest) {
-        stats.leetcode.rating = Math.round(contest.rating || stats.leetcode.rating);
-        stats.leetcode.globalRanking = contest.globalRanking || stats.leetcode.globalRanking;
-        stats.leetcode.topPercentage = contest.topPercentage ? Number(contest.topPercentage.toFixed(2)) : stats.leetcode.topPercentage;
-        stats.leetcode.contestsAttended = contest.attendedContestsCount || stats.leetcode.contestsAttended;
-        if (contest.badge?.name) stats.leetcode.badge = contest.badge.name;
-      }
-      stats.leetcode.isLive = true;
-    }
-  } catch (err) {
-    console.error('LeetCode live fetch error:', err);
   }
 
   // 3. Live CodeChef Fetch

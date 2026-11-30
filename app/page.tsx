@@ -2,6 +2,7 @@ import dynamic from 'next/dynamic';
 import Hero from "@/components/Hero";
 import {FloatingNav} from "../components/ui/FloatingNav";
 import { navItems } from "@/data";
+import { LeetCodeStatsProvider } from "@/components/LeetCodeStatsProvider";
 
 // Lazy load below-the-fold components
 const Grid = dynamic(() => import('@/components/Grid'), {
@@ -35,6 +36,7 @@ export default function Home() {
   return (
     
     <main className="relative bg-black-100 flex justify-center items-center flex-col mx-auto overflow-clip w-full">
+      <LeetCodeStatsProvider>
       <div className="w-full">
        <FloatingNav navItems={navItems}/>
        <Hero/>
@@ -45,6 +47,7 @@ export default function Home() {
        <GitHubPRs/>
        <Footer/>
       </div>
+      </LeetCodeStatsProvider>
     </main>
    
   );

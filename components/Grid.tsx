@@ -2,6 +2,7 @@ import React from 'react'
 import {BentoGrid, BentoGridItem} from './ui/BentoGrid'
 import { gridItems } from '@/data'
 import { Spotlight } from './ui/Spotlight'
+import { LiveCpDescription, LiveCpTitle } from './LiveCpCard'
 
 const Grid = () => {
   return (
@@ -16,8 +17,8 @@ const Grid = () => {
             <BentoGridItem 
             id={id} 
             key={id}
-            title={title}
-            description={description}
+            title={id === 2 ? <LiveCpTitle /> : title}
+            description={id === 2 ? <LiveCpDescription /> : description}
             className={className}
             img = {img}
             imgClassName={imgClassName}

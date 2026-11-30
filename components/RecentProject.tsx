@@ -172,7 +172,7 @@ const RecentProject = () => {
           </h1>
 
           <div className="mt-8">
-            <a href="https://github.com/karanagg166" target="_blank" rel="noreferrer">
+            <a href="https://github.com/karanagg166" target="_blank" rel="noopener noreferrer">
               <MagicButton title="View GitHub Profile" icon={<FaLocationArrow />} position="right" />
             </a>
           </div>
@@ -180,7 +180,7 @@ const RecentProject = () => {
         </LampContainer>
 
         <div className="flex flex-wrap items-center justify-center p-4 gap-y-20 gap-x-16 -mt-32 md:-mt-64">
-          {projects.length > 0 ? projects.map(({ id, title, des, images, iconLists, link, color }) => (
+          {projects.length > 0 ? projects.map(({ id, title, des, images, iconLists, techStack, link }) => (
             <div
               key={id}
               className="min-h-[28rem] lg:min-h-[32.5rem] flex items-center justify-center sm:w-96 w-[80vw]"
@@ -197,6 +197,19 @@ const RecentProject = () => {
                 <p className="lg:text-sm lg:font-normal font-light text-xs line-clamp-2 text-slate-400 mt-2">
                   {des}
                 </p>
+
+                {techStack && techStack.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-1.5 max-h-[3.25rem] overflow-hidden" aria-label="Tech stack">
+                    {techStack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="px-2 py-0.5 rounded-md text-[10px] lg:text-[11px] font-medium bg-[#10132E] text-slate-300 border border-white/[0.08]"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="flex items-center justify-between mt-7 mb-2">
                   <div className="flex items-center">

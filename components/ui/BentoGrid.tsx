@@ -114,19 +114,22 @@ export const BentoGridItem = ({
           <div className="font-sans font-extralight text-[#c1c2d3] text-sm md:text-xs lg:text-base z-10">
             {description}
           </div>
-          <div className={` ${titleClassName} font-sans text-lg font-bold lg:text-3xl max-w-96 z-10`}  dangerouslySetInnerHTML={{ __html: title }}>
-          </div>
+          {typeof title === 'string' ? (
+            <div className={` ${titleClassName} font-sans text-lg font-bold lg:text-3xl max-w-96 z-10`} dangerouslySetInnerHTML={{ __html: title }} />
+          ) : (
+            <div className={` ${titleClassName} font-sans text-lg font-bold lg:text-3xl max-w-96 z-10`}>{title}</div>
+          )}
 
           {id === 2 ? (
             <div className="mt-4 z-10 flex gap-3">
                 {link && (
-                    <a href={link} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/[0.1] hover:scale-105 transition-transform">
+                    <a href={link} target="_blank" rel="noopener noreferrer" aria-label="LeetCode profile" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/[0.1] hover:scale-105 transition-transform">
                         <SiLeetcode className="text-3xl text-white" />
                         <FaLocationArrow className="text-lg text-white" />
                     </a>
                 )}
                 {link2 && (
-                    <a href={link2} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/[0.1] hover:scale-105 transition-transform">
+                    <a href={link2} target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/[0.1] hover:scale-105 transition-transform">
                         <SiCodeforces className="text-3xl text-white" />
                         <FaLocationArrow className="text-lg text-white" />
                     </a>
@@ -135,7 +138,7 @@ export const BentoGridItem = ({
           ) : (
             link && (
             <div className="mt-4 z-10 flex flex-col gap-2">
-                <a href={link} target="_blank" rel="noreferrer">
+                <a href={link} target="_blank" rel="noopener noreferrer">
                     <MagicButton 
                         title={linkText || "View Proof"} 
                         icon={<FaLocationArrow />}
@@ -144,7 +147,7 @@ export const BentoGridItem = ({
                     />
                 </a>
                 {link2 && (
-                    <a href={link2} target="_blank" rel="noreferrer">
+                    <a href={link2} target="_blank" rel="noopener noreferrer">
                         <MagicButton 
                             title={linkText2 || "View Proof"} 
                             icon={<FaLocationArrow />}
@@ -158,18 +161,18 @@ export const BentoGridItem = ({
           )}
 
           {id === 3 && (
-            <div className="flex gap-1 lg:gap-5 w-fit absolute -right-3 lg:-right-2">
-              <div className="flex flex-col gap-3 lg:gap-8">
-                {['React.js', 'Next.js', 'TypeScript'].map((item) => (
+            <div className="flex gap-1 lg:gap-4 w-fit absolute -right-3 lg:-right-2">
+              <div className="flex flex-col gap-3 lg:gap-5">
+                {['Python', 'FastAPI', 'LangGraph', 'Next.js'].map((item) => (
                   <span key={item} className="py-2 lg:py-4 lg:px-3 px-3 text-xs lg:text-base opacity-50 lg:opacity-100 rounded-lg text-center bg-[#10132E]">
                     {item}
                   </span>
                 ))}
                 <span className="py-4 px-3 rounded-lg text-center bg-[#10132E]" />
               </div>
-              <div className="flex flex-col gap-3 lg:gap-8">
+              <div className="flex flex-col gap-3 lg:gap-5">
                 <span className="py-4 px-3 rounded-lg text-center bg-[#10132E]" />
-                {['Express', 'MongoDB', 'Vue.js'].map((item) => (
+                {['TypeScript', 'PostgreSQL', 'Redis', 'Docker'].map((item) => (
                   <span key={item} className="py-2 lg:py-4 lg:px-3 px-3 text-xs lg:text-base opacity-50 lg:opacity-100 rounded-lg text-center bg-[#10132E]">
                     {item}
                   </span>

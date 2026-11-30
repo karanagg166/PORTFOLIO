@@ -1,29 +1,30 @@
 export const navItems = [
   { name: "About", link: "#about" },
   { name: "Projects", link: "#projects" },
-  { name: "TechStack", link: "#tech" },
-  { name: "Experience", link: "#experience" },
-  { name: "Coding Stats", link: "#coding-stats" },
+  { name: "TechStack", short: "Stack", link: "#tech" },
+  { name: "Experience", short: "Work", link: "#experience" },
+  { name: "Coding Stats", short: "Stats", link: "#coding-stats" },
   { name: "Contact", link: "#contact" },
 ];
 
 export const gridItems = [
   {
     id: 1,
-    title: "Software Engineer Intern at <span class='text-orange-300'>Akatsuki AI Technologies</span>",
-    description: "Built LogiSync, configured CI/CD with GitHub Actions, implemented real-time Socket.IO sync, Razorpay payments, and Redis caching. Based in Faridabad, Haryana.",
+    title: "SDE-1 at <span class='text-orange-300'>Humming Bird Web Solutions</span>, ex-Backend Intern at <span class='text-orange-300'>Akatsuki AI</span>",
+    description: "Shipping LangGraph agentic workflows, 4-layer LLM guardrails, and FastAPI services on PostgreSQL/pgvector and Redis — from async document ingestion to idempotent billing webhooks.",
     className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
     imgClassName: "w-full h-full object-cover",
     titleClassName: "justify-end",
     img: "/grid.svg",
     spareImg: "",
-    link: "https://linkedin.com/in/karan-aggarwal-a13427276",
+    link: "https://www.linkedin.com/in/karan-aggarwal-a13427276",
     linkText: "LinkedIn Profile"
   },
   {
     id: 2,
+    // Title and description are rendered live from /api/leetcode (see components/LiveCpCard.tsx)
     title: "Competitive Programmer: <span class='text-emerald-300'>Codeforces Expert & LeetCode Knight</span>",
-    description: "Codeforces Expert (1606 - Top 5% globally, 800+ solved). LeetCode Knight (1935 - Top 3.7% globally, 910+ solved). CodeChef 3-Star (1624). CSES 110+ Solved.",
+    description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-2",
     imgClassName: "",
     titleClassName: "justify-start",
@@ -37,7 +38,7 @@ export const gridItems = [
   {
     id: 3,
     title: "My <span class='text-violet-400'>tech stack</span>",
-    description: "Constantly expanding skills",
+    description: "The core stack I ship with",
     className: "lg:col-span-2 md:col-span-3 md:row-span-2",
     imgClassName: "",
     titleClassName: "justify-center",
@@ -46,20 +47,20 @@ export const gridItems = [
   },
   {
     id: 4,
-    title: "B.Tech CSE Student at <span class='text-sky-400'>PDPM IIITDM Jabalpur</span>",
-    description: "Nov 2022 – Present. Originating from Faridabad, Haryana, India. Coursework: OS, DBMS, Networks, DSA, Software Engineering.",
+    title: "B.Tech in Computer Science & Engineering — <span class='text-sky-400'>PDPM IIITDM Jabalpur</span>",
+    description: "Nov 2022 – May 2026 • Faridabad, Haryana. Coursework: DSA, System Design, DBMS, OS, Computer Networks.",
     className: "lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "w-full h-full",
     titleClassName: " flex flex-col justify-start",
     img: "/grid.svg",
     spareImg: "/b4.svg",
-    link: "https://linkedin.com/in/karan-aggarwal-a13427276",
+    link: "https://www.linkedin.com/in/karan-aggarwal-a13427276",
     linkText: "LinkedIn Profile"
   },
   {
     id: 5,
-    title: "Full-Stack & Systems Developer: <span class='text-rose-400'>React, Next.js, FastAPI & Docker</span>",
-    description: "Architecting high-performance web applications, WebSocket real-time systems, and automated CI/CD pipelines.",
+    title: "AI & Agentic Systems: <span class='text-rose-400'>Hybrid RAG, LLM Guardrails, FastAPI & Docker</span>",
+    description: "LangGraph agents with hybrid RAG over PostgreSQL/pgvector, prompt-injection & PII guardrails, FastAPI services, and Dockerized deployments.",
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60 ",
     titleClassName: "justify-center md:justify-start lg:justify-center",
@@ -82,6 +83,20 @@ export const gridItems = [
 
 export const projects = [
   {
+    id: 2,
+    title: "Quick Clinic — AI-Powered Telehealth & Care Platform (Aug 2025)",
+    des: "Full-stack telehealth platform (Next.js, FastAPI, PostgreSQL, PostGIS) with geospatial clinic discovery, physician scheduling, and row-level locking for 0 double-bookings. LangGraph clinical assistant (pgvector, OCR) automates visit scheduling via schema-checked API tools and surfaces cited insights from lab reports, prescriptions, and vitals using hybrid RAG. Redis semantic caching plus real-time consultations and operational analytics over Socket.IO. HTTP-only JWT auth with RBAC across 3 portals (Admin, Doctor, Patient), clinician onboarding approvals, and compliance audit trails.",
+    images: [
+      "/images/projects/quick-clinic/01-overview.png",
+      "/images/projects/quick-clinic/02-main-feature.png",
+      "/images/projects/quick-clinic/03-secondary-feature.png",
+    ],
+    iconLists: ["/nextjs.svg", "/re.svg", "/Typescript.png", "/nojde.png", "/socketio.png", "/docker.png"],
+    techStack: ["Next.js", "React", "TypeScript", "Node.js", "FastAPI", "PostgreSQL", "PostGIS", "pgvector", "Redis", "LangGraph", "OCR", "Socket.IO", "Docker"],
+    link: "https://github.com/karanagg166/Quick-Clinic",
+    color: "text-green-200"
+  },
+  {
     id: 1,
     title: "Exam-Arena — Proctored Online Examination System",
     des: "Proctored exam flow auto-flagging 100% of fullscreen-exit and tab-switch violations with auto-submit. Automated CI/CD GitHub Actions workflow for Docker images, teacher dashboard, and RBAC.",
@@ -93,19 +108,6 @@ export const projects = [
     iconLists: ["/nextjs.svg", "/re.svg", "/flask.svg", "/docker.png", "/github.png"],
     link: "https://github.com/karanagg166/ExamArena",
     color: "text-blue-200"
-  },
-  {
-    id: 2,
-    title: "Quick Clinic — Real-Time Healthcare & Consultation Portal",
-    des: "Patient module supporting doctor search by specialization/availability. Doctor dashboard for schedules. Real-time chat via Socket.io (<2s response time) and analytics dashboard.",
-    images: [
-      "/images/projects/quick-clinic/01-overview.png",
-      "/images/projects/quick-clinic/02-main-feature.png",
-      "/images/projects/quick-clinic/03-secondary-feature.png",
-    ],
-    iconLists: ["/nextjs.svg", "/re.svg", "/Typescript.png", "/socketio.png", "/docker.png"],
-    link: "https://github.com/karanagg166/Quick-Clinic",
-    color: "text-green-200"
   },
   {
     id: 3,
@@ -203,33 +205,35 @@ export const projects = [
 export const workExperience = [
   {
     id: 1,
-    title: "Software Engineer",
+    title: "Software Development Engineer (SDE-1)",
     org: "Humming Bird Web Solutions",
-    desc: "• <b>B2B E-Commerce Platforms:</b> Developed and maintained enterprise B2B e-commerce platforms powered by <b>Magento 2</b>.<br/>• <b>Custom Backend Modules:</b> Engineered and maintained custom <b>Magento 2</b> backend modules, plugins, and core business functionality.<br/>• <b>APIs & Integrations:</b> Built robust integrations and endpoints using <b>GraphQL</b> and REST to connect internal and external systems.<br/>• <b>Hyvä Storefront Compatibility:</b> Developed compatibility solutions and optimizations for modern <b>Hyvä</b>-based Magento storefronts.<br/>• <b>Backend Architecture & Performance:</b> Contributed to backend architecture, debugging, performance improvements, and production-ready e-commerce features.",
-    className: "md:col-span-2",
+    location: "Pune, India",
+    date: "Jun 2026 – Sep 2026",
+    bullets: [
+      "Engineered an async document ingestion pipeline (FastAPI, PostgreSQL, pgvector, Redis) for enterprise PDFs with layout-aware OCR, structure-preserving chunking, SHA-256 deduplication, and 3-attempt DLQ retries.",
+      "Designed a 4-layer LLM guardrail middleware enforcing prompt-injection defense, pre-inference PII redaction, tenant- and role-scoped tool allowlisting, and strict Pydantic schema checks.",
+      "Established output groundedness verification against retrieved source chunks with fail-closed fallbacks, capping unsupported claims under 3%.",
+      "Secured vector indexing with ingestion-time RAG-poisoning sanitization, versioned stale-chunk cleanup on document updates, and document-level ACLs, enforcing 0 cross-tenant retrieval leaks.",
+      "Orchestrated stateful LangGraph extraction workflows with PostgreSQL checkpointing and confidence-gated branching, routing ambiguous records to a Next.js HITL review queue under step and token caps.",
+    ],
+    techStack: ["FastAPI", "Python", "LangGraph", "PostgreSQL", "pgvector", "Redis", "Next.js", "Pydantic"],
     thumbnail: "/exp3.svg",
-    date: "June 2026 – Present",
-    techImages: ["/docker.png", "/git.svg", "/Tailwindcs.png"]
   },
   {
     id: 2,
-    title: "Desktop Application Developer (Freelance) — Zyro",
-    org: "Hyper Devs (Freelance)",
-    desc: "• <b>Cross-Platform Desktop Suite:</b> Built <b>Zyro</b> using Electron.js and React supporting macOS, Windows, and Linux for buyer stock, customer, and import management.<br/>• <b>Local-First Database Architecture:</b> Engineered complete offline local database storage directly on the client computer, guaranteeing 100% data security, fast querying, and zero network dependency.<br/>• <b>Excel Data & Stock Management:</b> Enabled buyers to seamlessly import, export, and batch-update product stocks and inventory directly via Excel / CSV spreadsheets.<br/>• <b>Billing & Payments:</b> Integrated automated invoice generation, customer accounts, and automated payment/billing calculation workflows.",
-    className: "md:col-span-2",
-    thumbnail: "/exp1.svg",
-    date: "Apr 2026 – May 2026",
-    techImages: ["/React.png", "/Typescript.png", "/Javascript.png", "/nojde.png"]
-  },
-  {
-    id: 3,
-    title: "Software Engineer Intern – Full Stack",
-    org: "Akatsuki AI Technologies (Remote)",
-    desc: "• <b>LogiSync Logistics Platform:</b> Built a full-stack inventory & logistics platform using React, Next.js, and FastAPI with 5+ real-time analytics dashboards.<br/>• <b>CI/CD Automation:</b> Configured GitHub Actions CI/CD pipeline to automate linting, testing, and Docker builds, cutting manual deployment by ~40%.<br/>• <b>Real-time Sync & Payments:</b> Enabled live WebSocket data sync via Socket.IO across 5+ dashboards and integrated Razorpay for payments across 4 core workflows.<br/>• <b>Database & Caching:</b> Engineered PostgreSQL architecture with Redis caching cutting query response time by ~30%.",
-    className: "md:col-span-2",
+    title: "Backend Engineering Intern",
+    org: "Akatsuki AI",
+    location: "Remote",
+    date: "Jan 2026 – Mar 2026",
+    bullets: [
+      "Developed idempotent Razorpay billing and subscription webhook handlers in FastAPI using HMAC-SHA256 verification, event-ID tracking, and atomic ledger commits, ensuring 0 duplicate credit grants.",
+      "Hardened outbound third-party REST API integrations with per-request timeouts, bounded retries using exponential backoff with jitter, and automated failovers during upstream rate-limit surges.",
+      "Decoupled 3 compute-intensive SaaS workflows (usage aggregation, billing reconciliation, report exports) from HTTP threads via Redis task queues and tenant sliding-window rate limits.",
+      "Resolved concurrent credit overspend race conditions via atomic conditional PostgreSQL updates, enforcing 0 negative-balance anomalies at the row level.",
+      "Deployed a Redis cache-aside layer with event-driven invalidation for workspace plan entitlements, eliminating redundant database lookups on authenticated API requests.",
+    ],
+    techStack: ["FastAPI", "Python", "PostgreSQL", "Redis", "Razorpay", "REST APIs"],
     thumbnail: "/exp4.svg",
-    date: "Feb 2026 – Mar 2026",
-    techImages: ["/React.png", "/nextjs.png", "/flask.svg", "/docker.png", "/github.png"]
   },
 ];
 
@@ -247,7 +251,7 @@ export const socialMedia = [
   {
     id: 3,
     img: "/link.svg",
-    navigate: "https://linkedin.com/in/karan-aggarwal-a13427276"
+    navigate: "https://www.linkedin.com/in/karan-aggarwal-a13427276"
   },
 ];
 
@@ -261,22 +265,46 @@ export const photowall = [
 ];
 
 export const stack = [
+  "/nextjs.svg",
   "/React.png",
-  "/Mongod.png",
-  "/Express1.png",
-  "/Nest.png",
   "/Typescript.png",
   "/Javascript.png",
-  "/Vuejs.png",
-  "/Django.png",
-  "/Vite.png",
   "/nojde.png",
+  "/Express1.png",
+  "/Mongod.png",
   "/Tailwindcs.png",
-  "/framer.png",
-  "/github.png",
   "/socketio.png",
-  "/postman.png",
   "/docker.png",
+  "/github.png",
+  "/postman.png",
+];
+
+export const skillGroups = [
+  {
+    title: "Languages",
+    accent: "text-sky-300",
+    items: ["Python", "Java", "C++", "C", "TypeScript", "JavaScript", "SQL"],
+  },
+  {
+    title: "AI & Agentic Systems",
+    accent: "text-rose-300",
+    items: ["LangGraph", "LangChain", "Hybrid RAG", "Document Ingestion", "OCR", "pgvector", "LLM Guardrails", "Prompt Injection & RAG-Poisoning Defense", "PII Redaction", "Incremental Indexing", "Pydantic", "Tool Calling", "HITL"],
+  },
+  {
+    title: "Backend & Databases",
+    accent: "text-emerald-300",
+    items: ["FastAPI", "Node.js", "Express.js", "RESTful APIs", "Socket.IO", "PostgreSQL", "PostGIS", "Redis", "MongoDB", "Async Task Queues", "Semantic Caching", "Rate Limiting", "JWT", "RBAC", "Idempotent Webhooks"],
+  },
+  {
+    title: "Frontend & DevOps",
+    accent: "text-violet-300",
+    items: ["Next.js", "React.js", "Tailwind CSS", "Docker", "Git", "GitHub Actions (CI/CD)", "Razorpay Integration"],
+  },
+  {
+    title: "CS Fundamentals",
+    accent: "text-amber-300",
+    items: ["Data Structures & Algorithms", "System Design", "DBMS", "Operating Systems", "Computer Networks"],
+  },
 ];
 
 export const codingProfiles = [
@@ -288,7 +316,7 @@ export const codingProfiles = [
     rankBadge: "Expert",
     rating: 1606,
     maxRating: 1606,
-    solved: "800+",
+    solved: "810+",
     percentile: "Top 5%",
     link: "https://codeforces.com/profile/KaranCipherKnight",
     color: "#3b82f6",
@@ -300,38 +328,21 @@ export const codingProfiles = [
     stats: [
       { label: "Rating", value: "1606" },
       { label: "Rank", value: "Expert" },
-      { label: "Problems", value: "800+" },
+      { label: "Problems", value: "810+" },
       { label: "Global", value: "Top 5%" },
     ],
   },
   {
+    // All LeetCode numbers are fetched live from /api/leetcode (see components/LeetCodeStatsProvider.tsx).
     id: "leetcode",
     name: "LeetCode",
     handle: "aggarwalkaran241",
-    rank: "Knight",
-    rankBadge: "Knight",
-    rating: 1935,
-    maxRating: 1935,
-    solved: "913",
-    percentile: "Top 3.7%",
     link: "https://leetcode.com/u/aggarwalkaran241",
     color: "#f59e0b",
     gradient: "from-amber-500/20 via-yellow-500/10 to-transparent",
     borderColor: "border-yellow-500/30 hover:border-yellow-400",
     badgeColor: "bg-amber-500/15 text-amber-400 border-amber-500/30",
     glowColor: "rgba(245, 158, 11, 0.25)",
-    tag: "Knight Badge",
-    stats: [
-      { label: "Contest Rating", value: "1935" },
-      { label: "Global Top", value: "Top 3.7%" },
-      { label: "Total Solved", value: "913" },
-      { label: "Hard Solved", value: "103" },
-    ],
-    difficultyBreakdown: {
-      easy: 214,
-      medium: 596,
-      hard: 103,
-    },
   },
   {
     id: "codechef",
@@ -391,7 +402,7 @@ export const codingProfiles = [
     rankBadge: "Campus Rank #39",
     rating: 891,
     maxRating: 891,
-    solved: "258+",
+    solved: "255+",
     percentile: "105 Days Streak",
     link: "https://www.geeksforgeeks.org/profile/aggarwalkaran241",
     color: "#2f8d46",
@@ -402,7 +413,7 @@ export const codingProfiles = [
     tag: "Coding Score 891",
     stats: [
       { label: "Score", value: "891" },
-      { label: "Solved", value: "258+" },
+      { label: "Solved", value: "255+" },
       { label: "POTD Streak", value: "105 Days" },
       { label: "Campus Rank", value: "#39" },
     ],
@@ -413,7 +424,7 @@ export const githubOverview = {
   username: "karanagg166",
   profileUrl: "https://github.com/karanagg166",
   publicRepos: 37,
-  keyLanguages: ["TypeScript", "Next.js", "Python", "C++", "Docker"],
+  keyLanguages: ["Python", "TypeScript", "C++", "Next.js", "Docker"],
 };
 
 
