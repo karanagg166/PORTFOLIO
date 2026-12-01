@@ -26,6 +26,7 @@ import {
 } from 'react-icons/fi';
 import { codingProfiles, githubOverview } from '@/data';
 import { StatValue, useLeetCodeStats } from './LeetCodeStatsProvider';
+import { GitHubHeatmap } from './GitHubHeatmap';
 
 interface LiveStatsState {
   cfRating: number;
@@ -64,9 +65,9 @@ const GitHubPRs = () => {
     gfgSolved: 255,
     gfgRank: 39,
     gfgStreak: 105,
-    ghRepos: 37,
+    ghRepos: 42,
     ghFollowers: 2,
-    ghContributions: '1,357+',
+    ghContributions: '3,210+',
     isLive: false,
   });
 
@@ -106,9 +107,9 @@ const GitHubPRs = () => {
             gfgSolved: data.gfg?.solved || 255,
             gfgRank: data.gfg?.instituteRank || 39,
             gfgStreak: data.gfg?.streak || 105,
-            ghRepos: data.github?.publicRepos || 37,
+            ghRepos: data.github?.publicRepos || 42,
             ghFollowers: data.github?.followers || 2,
-            ghContributions: data.github?.totalContributions ? `${data.github.totalContributions.toLocaleString()}+` : '1,357+',
+            ghContributions: data.github?.totalContributions ? `${data.github.totalContributions.toLocaleString()}+` : '3,210+',
             isLive: true,
           };
 
@@ -600,31 +601,7 @@ const GitHubPRs = () => {
                   </span>
                 </div>
 
-                {/* SVG Heatmap Image Container with responsive scroll */}
-                <div className="p-4 sm:p-6 rounded-xl bg-black-100/90 border border-white/5 overflow-x-auto flex justify-center items-center min-h-[140px]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://ghchart.rshah.org/39d353/${githubOverview.username}`}
-                    alt={`${githubOverview.username}'s 1-Year GitHub Contribution Chart`}
-                    className="w-full max-w-5xl h-auto object-contain select-none filter contrast-125"
-                    loading="lazy"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-gray-400 mt-4 pt-3 border-t border-white/5 flex-wrap gap-2">
-                  <span className="font-mono">Aug 2025 – Aug 2026 Activity Timeline</span>
-                  <div className="flex items-center gap-2">
-                    <span>Less</span>
-                    <div className="flex gap-1">
-                      <div className="w-3 h-3 rounded-sm bg-[#161b22]" title="0 contributions" />
-                      <div className="w-3 h-3 rounded-sm bg-[#0e4429]" title="1-3 contributions" />
-                      <div className="w-3 h-3 rounded-sm bg-[#006d32]" title="4-6 contributions" />
-                      <div className="w-3 h-3 rounded-sm bg-[#26a641]" title="7-9 contributions" />
-                      <div className="w-3 h-3 rounded-sm bg-[#39d353]" title="10+ contributions" />
-                    </div>
-                    <span>More</span>
-                  </div>
-                </div>
+                <GitHubHeatmap username={githubOverview.username} />
               </div>
 
               {/* Language Distribution & Verified Commits Breakdown */}
@@ -638,7 +615,7 @@ const GitHubPRs = () => {
                       </div>
                       <div>
                         <h4 className="text-white font-bold text-base sm:text-lg">Language Distribution</h4>
-                        <span className="text-xs text-gray-400">Calculated across 37+ repositories</span>
+                        <span className="text-xs text-gray-400">Calculated across {liveStats.ghRepos}+ repositories</span>
                       </div>
                     </div>
 
@@ -693,7 +670,7 @@ const GitHubPRs = () => {
                       <div className="p-3.5 rounded-xl bg-black-100/70 border border-white/5 flex items-start gap-3">
                         <div className="w-2 h-2 rounded-full bg-purple-400 mt-1.5 shrink-0" />
                         <div>
-                          <strong className="text-white block font-semibold">1,350+ Annual Contributions</strong>
+                          <strong className="text-white block font-semibold">{liveStats.ghContributions} Annual Contributions</strong>
                           <span className="text-gray-400 text-xs">Continuous open commits across web applications, proctored systems, and DSA repositories.</span>
                         </div>
                       </div>
@@ -709,7 +686,7 @@ const GitHubPRs = () => {
                       <div className="p-3.5 rounded-xl bg-black-100/70 border border-white/5 flex items-start gap-3">
                         <div className="w-2 h-2 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
                         <div>
-                          <strong className="text-white block font-semibold">37+ Public Repositories</strong>
+                          <strong className="text-white block font-semibold">{liveStats.ghRepos}+ Public Repositories</strong>
                           <span className="text-gray-400 text-xs">Full-stack web apps, real-time WebSocket portals, and algorithms.</span>
                         </div>
                       </div>
@@ -723,7 +700,7 @@ const GitHubPRs = () => {
                     className="mt-6 inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-lg shadow-purple-950/50 hover:scale-[1.02]"
                   >
                     <SiGithub className="text-base" />
-                    <span>Explore All 37+ GitHub Repositories</span>
+                    <span>Explore All {liveStats.ghRepos}+ GitHub Repositories</span>
                     <FiExternalLink />
                   </a>
                 </div>

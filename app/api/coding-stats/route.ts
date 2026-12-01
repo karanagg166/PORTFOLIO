@@ -1,3 +1,4 @@
+import { fetchContributionCalendar } from '@/lib/github-contributions';
 import { NextResponse } from 'next/server';
 
 export const revalidate = 3600; // Cache and re-fetch every 60 minutes
@@ -46,9 +47,9 @@ export async function GET() {
     },
     github: {
       username: 'karanagg166',
-      publicRepos: 37,
+      publicRepos: 42,
       followers: 2,
-      totalContributions: 1357,
+      totalContributions: 3210,
       link: 'https://github.com/karanagg166',
     },
   };
@@ -177,16 +178,8 @@ export async function GET() {
       stats.github.followers = ghData.followers ?? stats.github.followers;
     }
 
-    const contribRes = await fetch('https://github-contributions-api.jogruber.de/v4/karanagg166?y=last', {
-      headers: { 'User-Agent': 'Portfolio-App' },
-      next: { revalidate: 3600 },
-    });
-    if (contribRes.ok) {
-      const contribData = await contribRes.json();
-      if (contribData.total?.lastYear) {
-        stats.github.totalContributions = contribData.total.lastYear;
-      }
-    }
+    const calendar = await fetchContributionCalendar(stats.github.username);
+    stats.github.totalContributions = calendar.total;
   } catch (err) {
     console.error('GitHub live fetch error:', err);
   }

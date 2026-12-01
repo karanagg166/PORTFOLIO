@@ -414,7 +414,7 @@ export const codingProfiles = [
 export const githubOverview = {
   username: "karanagg166",
   profileUrl: "https://github.com/karanagg166",
-  publicRepos: 37,
+  publicRepos: 42,
   keyLanguages: ["Python", "TypeScript", "C++", "Next.js", "Docker"],
 };
 
