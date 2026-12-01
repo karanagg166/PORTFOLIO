@@ -1,7 +1,7 @@
 "use client";
 import { stack, skillGroups } from "@/data";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import * as m from "motion/react-m";
 
 export function TechStack() {
   // Remove duplicates and organize tech stack
@@ -19,7 +19,7 @@ export function TechStack() {
       {/* Categorized skills */}
       <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
         {skillGroups.map((group, groupIndex) => (
-          <motion.div
+          <m.div
             key={group.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -42,7 +42,7 @@ export function TechStack() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         ))}
       </div>
 
@@ -50,7 +50,7 @@ export function TechStack() {
       <div className="relative w-full max-w-4xl">
         <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-3 md:gap-4">
           {uniqueStack.map((tech, index) => (
-            <motion.div
+            <m.div
               key={index}
               initial={{ opacity: 0, scale: 0.5, rotateY: 180 }}
               whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
@@ -86,7 +86,7 @@ export function TechStack() {
                 {/* Shine effect */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

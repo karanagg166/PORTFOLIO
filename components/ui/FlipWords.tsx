@@ -1,6 +1,7 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { cn } from "../../utils/cn";
 
 export const FlipWords = ({
@@ -34,7 +35,7 @@ export const FlipWords = ({
         setIsAnimating(false);
       }}
     >
-      <motion.div
+      <m.div
         initial={{
           opacity: 0,
           y: 10,
@@ -65,7 +66,7 @@ export const FlipWords = ({
         key={currentWord}
       >
         {currentWord.split(/( )/).map((letter, index) => (
-          <motion.span
+          <m.span
             key={currentWord + index}
             initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -76,9 +77,9 @@ export const FlipWords = ({
             className="inline-block"
           >
             {letter === " " ? "\u00A0" : letter}
-          </motion.span>
+          </m.span>
         ))}
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 };

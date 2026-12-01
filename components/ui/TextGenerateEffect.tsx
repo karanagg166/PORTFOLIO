@@ -1,8 +1,10 @@
-"use client";
-import { useEffect } from "react";
-import { motion, stagger, useAnimate } from "framer-motion";
 import { cn } from "../../utils/cn";
 
+/**
+ * Staggered word fade-in done in CSS, so it starts before hydration and
+ * ships no animation JS. Reduced-motion users get the final state instantly
+ * (see the global prefers-reduced-motion rule in globals.css).
+ */
 export const TextGenerateEffect = ({
   words,
   className,
@@ -10,43 +12,21 @@ export const TextGenerateEffect = ({
   words: string;
   className?: string;
 }) => {
-  const [scope, animate] = useAnimate();
   const wordsArray = words.split(" ");
-  useEffect(() => {
-    animate(
-      "span",
-      {
-        opacity: 1,
-      },
-      {
-        duration: 2,
-        delay: stagger(0.2),
-      }
-    );
-  }, [animate]);
-
-  const renderWords = () => {
-    return (
-      <motion.div ref={scope}>
-        {wordsArray.map((word, idx) => {
-          return (
-            <motion.span
-              key={word + idx}
-              className={`${idx>3 ? 'text-purple' :  'dark:text-white text-black' } opacity-0`}
-            >
-              {word}{" "}
-            </motion.span>
-          );
-        })}
-      </motion.div>
-    );
-  };
 
   return (
     <div className={cn("font-bold", className)}>
       <div className="my-2">
-        <div className=" dark:text-white text-black  leading-snug tracking-wide">
-          {renderWords()}
+        <div className="dark:text-white text-black leading-snug tracking-wide">
+          {wordsArray.map((word, idx) => (
+            <span
+              key={word + idx}
+              className={`${idx > 3 ? "text-purple" : "dark:text-white text-black"} opacity-0 animate-word-in`}
+              style={{ animationDelay: `${idx * 0.2}s` }}
+            >
+              {word}{" "}
+            </span>
+          ))}
         </div>
       </div>
     </div>

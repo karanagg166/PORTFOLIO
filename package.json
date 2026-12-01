@@ -12,8 +12,8 @@
   "dependencies": {
     "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
-    "framer-motion": "^11.3.2",
     "mini-svg-data-uri": "^1.4.4",
+    "motion": "14.14.0",
     "next": "16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { MotionProvider } from "@/components/MotionProvider";
 
 const font = Plus_Jakarta_Sans({ 
   subsets: ["latin"],
@@ -48,7 +49,9 @@ export default function RootLayout({
         <link rel="alternate icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
-      <body className={font.className}>{children}</body>
+      <body className={font.className}>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

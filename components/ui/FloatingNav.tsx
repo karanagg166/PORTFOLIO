@@ -1,11 +1,7 @@
 "use client";
 import React, { useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
+import * as m from "motion/react-m";
+import { AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 import { cn } from "../../utils/cn";
 import Link from "next/link";
 import { ResumeNavLink } from "./ResumeButton";
@@ -45,7 +41,7 @@ export const FloatingNav = ({
 
   return (
     <AnimatePresence mode="wait">
-      <motion.div
+      <m.div
         initial={{
           opacity: 1,
           y: -100,
@@ -78,7 +74,7 @@ export const FloatingNav = ({
           </Link>
         ))}
         <ResumeNavLink />
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 };

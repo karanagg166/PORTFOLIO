@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { 
   SiCodeforces, 
   SiLeetcode, 
@@ -139,7 +140,7 @@ const GitHubPRs = () => {
 
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -186,13 +187,13 @@ const GitHubPRs = () => {
               );
             })}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Dynamic Content */}
         <AnimatePresence mode="sync">
           {/* Competitive Programming Grid — Spacious 3-column layout */}
           {(activeTab === 'all' || activeTab === 'cp') && (
-            <motion.div
+            <m.div
               key="cp-section"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -212,7 +213,7 @@ const GitHubPRs = () => {
               {/* Responsive 3-Column Grid ensuring no text is ever truncated */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {/* 1. Codeforces Card */}
-                <motion.div
+                <m.div
                   whileHover={{ y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                   className="relative group rounded-2xl bg-black-200/80 border border-blue-500/30 p-6 flex flex-col justify-between overflow-hidden backdrop-blur-md hover:border-blue-400/70 transition-all duration-300 shadow-lg hover:shadow-blue-950/50"
@@ -271,10 +272,10 @@ const GitHubPRs = () => {
                     <span>View Codeforces Profile</span>
                     <FiExternalLink className="text-xs" />
                   </a>
-                </motion.div>
+                </m.div>
 
                 {/* 2. LeetCode Card */}
-                <motion.div
+                <m.div
                   whileHover={{ y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                   className="relative group rounded-2xl bg-black-200/80 border border-amber-500/30 p-6 flex flex-col justify-between overflow-hidden backdrop-blur-md hover:border-amber-400/70 transition-all duration-300 shadow-lg hover:shadow-amber-950/50"
@@ -340,10 +341,10 @@ const GitHubPRs = () => {
                     <span>View LeetCode Profile</span>
                     <FiExternalLink className="text-xs" />
                   </a>
-                </motion.div>
+                </m.div>
 
                 {/* 3. CodeChef Card */}
-                <motion.div
+                <m.div
                   whileHover={{ y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                   className="relative group rounded-2xl bg-black-200/80 border border-purple-500/30 p-6 flex flex-col justify-between overflow-hidden backdrop-blur-md hover:border-purple-400/70 transition-all duration-300 shadow-lg hover:shadow-purple-950/50"
@@ -402,10 +403,10 @@ const GitHubPRs = () => {
                     <span>View CodeChef Profile</span>
                     <FiExternalLink className="text-xs" />
                   </a>
-                </motion.div>
+                </m.div>
 
                 {/* 4. GeeksforGeeks Card */}
-                <motion.div
+                <m.div
                   whileHover={{ y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                   className="relative group rounded-2xl bg-black-200/80 border border-green-500/30 p-6 flex flex-col justify-between overflow-hidden backdrop-blur-md hover:border-green-400/70 transition-all duration-300 shadow-lg hover:shadow-green-950/50"
@@ -464,10 +465,10 @@ const GitHubPRs = () => {
                     <span>View GeeksforGeeks Profile</span>
                     <FiExternalLink className="text-xs" />
                   </a>
-                </motion.div>
+                </m.div>
 
                 {/* 5. CSES Problem Set Card */}
-                <motion.div
+                <m.div
                   whileHover={{ y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                   className="relative group rounded-2xl bg-black-200/80 border border-emerald-500/30 p-6 flex flex-col justify-between overflow-hidden backdrop-blur-md hover:border-emerald-400/70 transition-all duration-300 shadow-lg hover:shadow-emerald-950/50"
@@ -525,14 +526,14 @@ const GitHubPRs = () => {
                     <span>View CSES User Profile</span>
                     <FiExternalLink className="text-xs" />
                   </a>
-                </motion.div>
+                </m.div>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* GitHub Ecosystem & Real 1-Year Contribution Heatmap */}
           {(activeTab === 'all' || activeTab === 'github') && (
-            <motion.div
+            <m.div
               key="github-section"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -655,7 +656,7 @@ const GitHubPRs = () => {
                             <span className={`font-mono font-bold ${lang.text}`}>{lang.percent}%</span>
                           </div>
                           <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                            <motion.div
+                            <m.div
                               initial={{ width: 0 }}
                               whileInView={{ width: `${lang.percent}%` }}
                               viewport={{ once: true }}
@@ -727,7 +728,7 @@ const GitHubPRs = () => {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>
