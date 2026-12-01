@@ -4,7 +4,7 @@ export const MagicButton = ({title,icon,position,handleClick,otherClasses}:{
     title?:string,
     icon?:React.ReactNode,
     position?:string,
-    handleClick?:()=>void,
+    handleClick?:(event: React.MouseEvent<HTMLButtonElement>)=>void,
     otherClasses?:string
 }) => {
   return (

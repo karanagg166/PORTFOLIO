@@ -255,15 +255,6 @@ export const socialMedia = [
   },
 ];
 
-export const photowall = [
-  { id: 1, img: "/p1.svg" },
-  { id: 2, img: "/p2.svg" },
-  { id: 3, img: "/p3.svg" },
-  { id: 4, img: "/p4.svg" },
-  { id: 5, img: "/p5.svg" },
-  { id: 6, img: "/p6.svg" },
-];
-
 export const stack = [
   "/nextjs.svg",
   "/React.png",

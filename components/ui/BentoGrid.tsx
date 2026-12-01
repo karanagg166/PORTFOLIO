@@ -1,16 +1,13 @@
 "use client"
-import dynamic from 'next/dynamic';
 import { cn } from "../../utils/cn";
 import { BackgroundGradientAnimation } from "./GradientBg";
 import { useState } from "react";
-import animationData from '@/data/confetti.json'
 import { MagicButton } from "./MagicButton";
 import { IoCopyOutline } from "react-icons/io5";
 import { FaLocationArrow } from "react-icons/fa";
 import { SiLeetcode, SiCodeforces } from "react-icons/si";
 import Image from "next/image";
 
-const Lottie = dynamic(() => import('react-lottie'), { ssr: false });
 
 
 export const BentoGrid = ({
@@ -64,11 +61,24 @@ export const BentoGridItem = ({
 
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => { 
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText('aggarwalkaran241@gmail.com');
-      setCopied(true);
-    }
+  const handleCopy = async (event?: React.MouseEvent<HTMLButtonElement>) => {
+    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
+    await navigator.clipboard.writeText('aggarwalkaran241@gmail.com');
+    setCopied(true);
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    const { default: confetti } = await import('canvas-confetti');
+    const rect = event?.currentTarget.getBoundingClientRect();
+    confetti({
+      particleCount: 120,
+      spread: 75,
+      startVelocity: 35,
+      colors: ['#CBACF9', '#E2CBFF', '#393BB2', '#f0abfc'],
+      origin: rect
+        ? { x: (rect.left + rect.width / 2) / window.innerWidth, y: (rect.top + rect.height / 2) / window.innerHeight }
+        : { y: 0.7 },
+    });
   };
 
   return (
@@ -183,18 +193,6 @@ export const BentoGridItem = ({
 
           {id === 6 && (
             <div className="mt-5 relative">
-              {copied && (
-                <div className="absolute -bottom-5 right-0">
-                  <Lottie options={{
-                    loop: copied,
-                    autoplay: copied,
-                    animationData,
-                    rendererSettings: {
-                      preserveAspectRatio: 'xMidYMid slice'
-                    }
-                  }} />
-                </div>
-              )}
               <MagicButton title={copied ? 'Email Copied' : 'Copy my Email'}
                 icon={<IoCopyOutline />}
                 position="left"
