@@ -10,6 +10,8 @@
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
     "motion": "14.14.0",
