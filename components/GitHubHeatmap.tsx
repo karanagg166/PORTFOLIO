@@ -101,10 +101,16 @@ export function GitHubHeatmap({ username }: { username: string }) {
 
   return (
     <figure className="w-full">
-      <div ref={scrollRef} className="p-4 sm:p-6 rounded-xl bg-black-100/90 border border-white/5 overflow-x-auto">
+      <div
+        ref={scrollRef}
+        tabIndex={0}
+        role="region"
+        aria-label="GitHub contribution calendar, scrollable"
+        className="p-4 sm:p-6 rounded-xl bg-black-100/90 border border-white/5 overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60"
+      >
         <div className="mx-auto w-max">
           {/* Month labels */}
-          <div className="grid grid-flow-col auto-cols-[11px] gap-[3px] mb-1.5 text-[10px] text-gray-500 h-3">
+          <div className="grid grid-flow-col auto-cols-[11px] gap-[3px] mb-1.5 text-[10px] text-gray-400 h-3">
             {(calendar ? monthLabels : Array<string>(WEEKS).fill('')).map((label, i) => (
               <span key={i} className="whitespace-nowrap">
                 {label}
