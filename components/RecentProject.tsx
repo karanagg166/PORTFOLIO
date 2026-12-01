@@ -120,18 +120,21 @@ const ProjectCarousel = ({ images, title }: CarouselProps) => {
 
       {/* Dot indicators */}
       {total > 1 && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+        <div className="absolute bottom-0.5 left-1/2 -translate-x-1/2 z-20 flex">
           {images.map((_, i) => (
             <button
               key={i}
               onClick={(e) => { e.stopPropagation(); e.preventDefault(); setCurrent(i) }}
-              className={`rounded-full transition-all duration-300 ${
-                i === current
-                  ? 'w-4 h-1.5 bg-white'
-                  : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/70'
-              }`}
+              className="group/dot flex h-6 min-w-6 items-center justify-center"
               aria-label={`Go to image ${i + 1}`}
-            />
+              aria-current={i === current ? 'true' : undefined}
+            >
+              <span
+                className={`block rounded-full transition-all duration-300 ${
+                  i === current ? 'w-4 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/40 group-hover/dot:bg-white/70'
+                }`}
+              />
+            </button>
           ))}
         </div>
       )}
@@ -228,7 +231,7 @@ const RecentProject = () => {
               </PinContainer>
             </div>
           )) : (
-            <p className="text-center text-gray-500">No recent projects available.</p>
+            <p className="text-center text-gray-400">No recent projects available.</p>
           )}
         </div>
       </div>

@@ -182,7 +182,7 @@ const GitHubPRs = () => {
                       : 'bg-black-200/80 text-gray-400 hover:text-white border border-white/10 hover:border-purple-500/30 backdrop-blur-xs'
                   }`}
                 >
-                  <Icon className={isActive ? 'text-white' : 'text-gray-400'} />
+                  <Icon aria-hidden="true" className={isActive ? 'text-white' : 'text-gray-400'} />
                   {tab.label}
                 </button>
               );
@@ -226,7 +226,7 @@ const GitHubPRs = () => {
                     <div className="flex items-start justify-between gap-3 mb-5">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-inner shrink-0">
-                          <SiCodeforces className="text-2xl" />
+                          <SiCodeforces aria-hidden="true" className="text-2xl" />
                         </div>
                         <div className="min-w-0">
                           <h4 className="text-white font-bold text-base sm:text-lg leading-tight">Codeforces</h4>
@@ -288,7 +288,7 @@ const GitHubPRs = () => {
                     <div className="flex items-start justify-between gap-3 mb-5">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-inner shrink-0">
-                          <SiLeetcode className="text-2xl" />
+                          <SiLeetcode aria-hidden="true" className="text-2xl" />
                         </div>
                         <div className="min-w-0">
                           <h4 className="text-white font-bold text-base sm:text-lg leading-tight">LeetCode</h4>
@@ -357,7 +357,7 @@ const GitHubPRs = () => {
                     <div className="flex items-start justify-between gap-3 mb-5">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shadow-inner shrink-0">
-                          <SiCodechef className="text-2xl" />
+                          <SiCodechef aria-hidden="true" className="text-2xl" />
                         </div>
                         <div className="min-w-0">
                           <h4 className="text-white font-bold text-base sm:text-lg leading-tight">CodeChef</h4>
@@ -419,7 +419,7 @@ const GitHubPRs = () => {
                     <div className="flex items-start justify-between gap-3 mb-5">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-12 h-12 rounded-xl bg-green-500/15 border border-green-500/30 flex items-center justify-center text-green-400 shadow-inner shrink-0">
-                          <SiGeeksforgeeks className="text-2xl" />
+                          <SiGeeksforgeeks aria-hidden="true" className="text-2xl" />
                         </div>
                         <div className="min-w-0">
                           <h4 className="text-white font-bold text-base sm:text-lg leading-tight">GeeksforGeeks</h4>
@@ -481,7 +481,7 @@ const GitHubPRs = () => {
                     <div className="flex items-start justify-between gap-3 mb-5">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-inner shrink-0">
-                          <SiCplusplus className="text-2xl" />
+                          <SiCplusplus aria-hidden="true" className="text-2xl" />
                         </div>
                         <div className="min-w-0">
                           <h4 className="text-white font-bold text-base sm:text-lg leading-tight">CSES Problem Set</h4>
@@ -546,7 +546,7 @@ const GitHubPRs = () => {
                 <div className="flex items-center gap-3 mb-7">
                   <div className="h-7 w-1.5 rounded-full bg-linear-to-b from-purple-500 to-indigo-500" />
                   <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide flex items-center gap-2.5">
-                    <SiGithub className="text-purple-400 text-xl" /> GitHub Activity & Open Source Analytics
+                    <SiGithub aria-hidden="true" className="text-purple-400 text-xl" /> GitHub Activity & Open Source Analytics
                   </h3>
                 </div>
               )}
@@ -565,12 +565,12 @@ const GitHubPRs = () => {
                       key={idx}
                       className="p-5 rounded-2xl bg-black-200/80 border border-white/10 text-center backdrop-blur-md hover:border-purple-500/40 transition-colors group shadow-lg"
                     >
-                      <div className="flex justify-center mb-2 text-gray-500 group-hover:text-purple-400 transition-colors">
-                        <Icon className="text-xl" />
+                      <div className="flex justify-center mb-2 text-gray-400 group-hover:text-purple-400 transition-colors">
+                        <Icon aria-hidden="true" className="text-xl" />
                       </div>
                       <div className={`text-2xl sm:text-3xl font-extrabold ${item.color}`}>{item.value}</div>
                       <div className="text-white text-xs sm:text-sm font-semibold mt-1">{item.label}</div>
-                      <div className="text-gray-500 text-xs mt-0.5">{item.sub}</div>
+                      <div className="text-gray-400 text-xs mt-0.5">{item.sub}</div>
                     </div>
                   );
                 })}
@@ -699,7 +699,7 @@ const GitHubPRs = () => {
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-lg shadow-purple-950/50 hover:scale-[1.02]"
                   >
-                    <SiGithub className="text-base" />
+                    <SiGithub aria-hidden="true" className="text-base" />
                     <span>Explore All {liveStats.ghRepos}+ GitHub Repositories</span>
                     <FiExternalLink />
                   </a>

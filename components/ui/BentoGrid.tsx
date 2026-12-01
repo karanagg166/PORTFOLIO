@@ -134,13 +134,13 @@ export const BentoGridItem = ({
             <div className="mt-4 z-10 flex gap-3">
                 {link && (
                     <a href={link} target="_blank" rel="noopener noreferrer" aria-label="LeetCode profile" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/10 hover:scale-105 transition-transform">
-                        <SiLeetcode className="text-3xl text-white" />
+                        <SiLeetcode aria-hidden="true" className="text-3xl text-white" />
                         <FaLocationArrow className="text-lg text-white" />
                     </a>
                 )}
                 {link2 && (
                     <a href={link2} target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/10 hover:scale-105 transition-transform">
-                        <SiCodeforces className="text-3xl text-white" />
+                        <SiCodeforces aria-hidden="true" className="text-3xl text-white" />
                         <FaLocationArrow className="text-lg text-white" />
                     </a>
                 )}

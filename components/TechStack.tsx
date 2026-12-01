@@ -29,9 +29,9 @@ export function TechStack() {
               group.title === "Backend & Databases" ? "lg:row-span-2" : ""
             }`}
           >
-            <h3 className={`text-sm font-semibold uppercase tracking-widest mb-4 ${group.accent}`}>
+            <h2 className={`text-sm font-semibold uppercase tracking-widest mb-4 ${group.accent}`}>
               {group.title}
-            </h3>
+            </h2>
             <ul className="flex flex-wrap gap-2">
               {group.items.map((item) => (
                 <li
