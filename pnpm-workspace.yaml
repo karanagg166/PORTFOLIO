@@ -1,0 +1,5 @@
+# pnpm 10+ blocks dependency build scripts unless they are explicitly allowed
+# or denied. unrs-resolver (used by eslint-config-next) ships prebuilt native
+# binaries, so its postinstall script is not needed.
+allowBuilds:
+  unrs-resolver: false

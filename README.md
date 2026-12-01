@@ -36,7 +36,7 @@ Personal portfolio of **Karan Aggarwal**, AI & Backend Engineer (B.Tech CSE '26,
 
 ## Getting started
 
-Requires Node.js 20.9+ and [pnpm](https://pnpm.io).
+Requires Node.js 20.9+ and [pnpm](https://pnpm.io) 12 (pinned via `packageManager` in `package.json`; newer pnpm versions switch to it automatically).
 
 ```bash
 pnpm install
@@ -56,7 +56,7 @@ pnpm dev                      # http://localhost:3000
 | Command | Description |
 | --- | --- |
 | `pnpm dev` | Start the development server |
-| `pnpm build` | Production build (type-checks and lints) |
+| `pnpm build` | Production build (includes type-checking) |
 | `pnpm start` | Serve the production build |
 | `pnpm lint` | Run ESLint |
 
@@ -78,7 +78,7 @@ Most content changes (experience, projects, skills, links) only need edits to `d
 
 ## Deployment
 
-Pushes to `main` deploy to production on Vercel; other branches get preview deployments. GitHub Actions runs `pnpm install` and `pnpm build` on pushes and pull requests to `main`.
+Pushes to `main` deploy to production on Vercel; other branches get preview deployments. GitHub Actions runs a frozen-lockfile install, `pnpm lint`, a TypeScript check and `pnpm build` on pushes and pull requests to `main`.
 
 ## Contact
 
