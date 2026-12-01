@@ -1,7 +1,6 @@
 "use client"
 
 import React from 'react'
-import dynamic from 'next/dynamic'
 import { TextGenerateEffect } from './ui/TextGenerateEffect'
 import {MagicButton} from './ui/MagicButton'
 import { FaLocationArrow } from 'react-icons/fa'
@@ -9,38 +8,17 @@ import {FlipWords} from './ui/FlipWords'
 import Image from 'next/image'
 import { ResumeButton } from './ui/ResumeButton'
 
-// Lazy load heavy 3D components
-const Spotlight = dynamic(() => import('./ui/Spotlight').then(mod => ({ default: mod.Spotlight })), {
-  ssr: false
-});
-
-
-const images = [
-  '/images/karan-photo.jpeg',
-]
+import { Spotlight } from './ui/Spotlight'
 
 const Hero = () => {
-
-  const [selectedImage, setSelectedImage] = React.useState('')
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-    const randomIndex = Math.floor(Math.random() * images.length)
-    setSelectedImage(images[randomIndex])
-  }, [])
 
   return (
    
     <div className='pb-20 pt-36 flex items-center justify-center relative overflow-hidden w-full min-h-screen'>
       
-      {mounted && (
-        <>
-          <Spotlight className='-top-40 -left-10 md:-left-32 md:-top-20 h-screen' fill='white'/>
-          <Spotlight className='top-10 left-full h-[80vh] w-[50vw]' fill='purple'/>
-          <Spotlight className='top-28 left-80 h-[80vh] w-[50vw] ' fill='blue'/>
-        </>
-      )}
+      <Spotlight className='-top-40 -left-10 md:-left-32 md:-top-20 h-screen' fill='white'/>
+      <Spotlight className='top-10 left-full h-[80vh] w-[50vw]' fill='purple'/>
+      <Spotlight className='top-28 left-80 h-[80vh] w-[50vw] ' fill='blue'/>
      
       <div className="absolute inset-0 w-full h-full dark:bg-black-100 bg-white dark:bg-grid-white/[0.03] bg-grid-black/[0.2] flex items-center justify-center">
         <div className="absolute pointer-events-none inset-0 w-full h-full flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]">
@@ -80,18 +58,15 @@ const Hero = () => {
         </div>
 
         <div className='relative w-[280px] h-[280px] md:w-[350px] md:h-[350px] lg:w-[400px] lg:h-[400px] mb-10 lg:mb-0 flex-shrink-0'>
-           {selectedImage && (
-             <Image 
-               src={selectedImage} 
-               alt="Karan Aggarwal"
-               fill
-               sizes="(max-width: 768px) 280px, (max-width: 1024px) 350px, 400px"
-               className='rounded-full object-cover border-4 border-purple/50 shadow-2xl shadow-purple/20 bg-slate-900/50 p-4'
-               priority
-               quality={85}
-               loading="eager"
-             />
-           )}
+           <Image
+             src='/images/karan-photo.jpeg'
+             alt="Karan Aggarwal"
+             fill
+             sizes="(max-width: 768px) 280px, (max-width: 1024px) 350px, 400px"
+             className='rounded-full object-cover border-4 border-purple/50 shadow-2xl shadow-purple/20 bg-slate-900/50 p-4'
+             priority
+             quality={75}
+           />
         </div>
    
       </div>

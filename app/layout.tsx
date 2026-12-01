@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./provider";
-import dynamic from 'next/dynamic';
-const Balatro = dynamic(() => import('../components/Balatro'), { ssr: false });
 
 const font = Plus_Jakarta_Sans({ 
   subsets: ["latin"],
@@ -50,9 +48,6 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="alternate icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
       </head>
       <body className={font.className} suppressHydrationWarning>
         <ThemeProvider
@@ -62,7 +57,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <div className="relative min-h-screen">
-            <Balatro isRotate={false} mouseInteraction={true} pixelFilter={700} />
             <div className="relative z-10">{children}</div>
           </div>
         </ThemeProvider>

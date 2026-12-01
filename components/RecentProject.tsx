@@ -154,14 +154,6 @@ const getProjectLinkLabel = (link?: string) => {
 
 // ─── Main section ───────────────────────────────────────────────────────────────
 const RecentProject = () => {
-  const [isMounted, setIsMounted] = useState(false)
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  if (!isMounted) return null
-
   return (
     <section id="projects">
       <div className="py-20 flex flex-col justify-center items-center">
