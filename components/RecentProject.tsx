@@ -54,10 +54,10 @@ const ProjectCarousel = ({ images, title }: CarouselProps) => {
 
   if (!images || images.length === 0) {
     return (
-      <div className="relative w-full h-full overflow-hidden lg:rounded-3xl bg-[#13162d] flex flex-col items-center justify-center border border-white/[0.08] p-6 group">
+      <div className="relative w-full h-full overflow-hidden lg:rounded-3xl bg-[#13162d] flex flex-col items-center justify-center border border-white/8 p-6 group">
         <Image fill src="/bg.png" alt="Background" className="object-cover opacity-30 pointer-events-none" />
         <div className="relative z-10 flex flex-col items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-white/[0.05] border border-white/[0.1] flex items-center justify-center shadow-inner">
+          <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-inner">
             <span className="text-xl">🚀</span>
           </div>
           <span className="text-xs font-mono uppercase tracking-widest text-slate-400">
@@ -103,14 +103,14 @@ const ProjectCarousel = ({ images, title }: CarouselProps) => {
         <>
           <button
             onClick={(e) => { e.stopPropagation(); e.preventDefault(); prev() }}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/80 text-white rounded-full w-7 h-7 flex items-center justify-center transition-all duration-200 backdrop-blur-sm border border-white/10"
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/80 text-white rounded-full w-7 h-7 flex items-center justify-center transition-all duration-200 backdrop-blur-xs border border-white/10"
             aria-label="Previous image"
           >
             <FaChevronLeft className="text-[10px]" />
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); e.preventDefault(); next() }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/80 text-white rounded-full w-7 h-7 flex items-center justify-center transition-all duration-200 backdrop-blur-sm border border-white/10"
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/80 text-white rounded-full w-7 h-7 flex items-center justify-center transition-all duration-200 backdrop-blur-xs border border-white/10"
             aria-label="Next image"
           >
             <FaChevronRight className="text-[10px]" />
@@ -138,7 +138,7 @@ const ProjectCarousel = ({ images, title }: CarouselProps) => {
 
       {/* Image counter badge */}
       {total > 1 && (
-        <div className="absolute top-2 right-2 z-20 bg-black/50 backdrop-blur-sm text-white text-[10px] px-2 py-0.5 rounded-full border border-white/10">
+        <div className="absolute top-2 right-2 z-20 bg-black/50 backdrop-blur-xs text-white text-[10px] px-2 py-0.5 rounded-full border border-white/10">
           {current + 1} / {total}
         </div>
       )}
@@ -171,14 +171,14 @@ const RecentProject = () => {
               <MagicButton title="View GitHub Profile" icon={<FaLocationArrow />} position="right" />
             </a>
           </div>
-          <div className="w-24 h-2 mt-5 rounded-lg bg-gradient-to-r from-slate-300 to-slate-500 opacity-50" />
+          <div className="w-24 h-2 mt-5 rounded-lg bg-linear-to-r from-slate-300 to-slate-500 opacity-50" />
         </LampContainer>
 
         <div className="flex flex-wrap items-center justify-center p-4 gap-y-20 gap-x-16 -mt-32 md:-mt-64">
           {projects.length > 0 ? projects.map(({ id, title, des, images, iconLists, techStack, link }) => (
             <div
               key={id}
-              className="min-h-[28rem] lg:min-h-[32.5rem] flex items-center justify-center sm:w-96 w-[80vw]"
+              className="min-h-112 lg:min-h-130 flex items-center justify-center sm:w-96 w-[80vw]"
             >
               <PinContainer title={link} href={link}>
                 {/* Carousel image area */}
@@ -194,11 +194,11 @@ const RecentProject = () => {
                 </p>
 
                 {techStack && techStack.length > 0 && (
-                  <ul className="mt-3 flex flex-wrap gap-1.5 max-h-[3.25rem] overflow-hidden" aria-label="Tech stack">
+                  <ul className="mt-3 flex flex-wrap gap-1.5 max-h-13 overflow-hidden" aria-label="Tech stack">
                     {techStack.map((tech) => (
                       <li
                         key={tech}
-                        className="px-2 py-0.5 rounded-md text-[10px] lg:text-[11px] font-medium bg-[#10132E] text-slate-300 border border-white/[0.08]"
+                        className="px-2 py-0.5 rounded-md text-[10px] lg:text-[11px] font-medium bg-[#10132E] text-slate-300 border border-white/8"
                       >
                         {tech}
                       </li>
@@ -211,7 +211,7 @@ const RecentProject = () => {
                     {iconLists.map((icon, index) => (
                       <div
                         key={icon}
-                        className="border border-white/[0.2] rounded-full bg-black lg:w-9 lg:h-9 w-8 h-8 flex justify-center items-center"
+                        className="border border-white/20 rounded-full bg-black lg:w-9 lg:h-9 w-8 h-8 flex justify-center items-center"
                         style={{ transform: `translateX(-${5 * index * 2}px)` }}
                       >
                         <Image src={icon} alt={icon} width={26} height={26} className="p-1.5" />

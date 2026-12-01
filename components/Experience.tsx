@@ -37,7 +37,7 @@ const Experience = () => {
           {item.techStack.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 rounded-full text-xs font-medium bg-[#10132E] text-neutral-200 border border-white/[0.1]"
+              className="px-3 py-1 rounded-full text-xs font-medium bg-[#10132E] text-neutral-200 border border-white/10"
             >
               {tech}
             </span>

@@ -154,7 +154,7 @@ const GitHubPRs = () => {
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
             Competitive Programming &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-sky-400 to-emerald-300">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-purple-400 via-sky-400 to-emerald-300">
               GitHub Stats
             </span>
           </h2>
@@ -178,7 +178,7 @@ const GitHubPRs = () => {
                   className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 ${
                     isActive
                       ? 'bg-purple-600 text-white shadow-lg shadow-purple-900/40 border border-purple-400/40 scale-105'
-                      : 'bg-black-200/80 text-gray-400 hover:text-white border border-white/10 hover:border-purple-500/30 backdrop-blur-sm'
+                      : 'bg-black-200/80 text-gray-400 hover:text-white border border-white/10 hover:border-purple-500/30 backdrop-blur-xs'
                   }`}
                 >
                   <Icon className={isActive ? 'text-white' : 'text-gray-400'} />
@@ -203,7 +203,7 @@ const GitHubPRs = () => {
             >
               {activeTab === 'all' && (
                 <div className="flex items-center gap-3 mb-7">
-                  <div className="h-7 w-1.5 rounded-full bg-gradient-to-b from-blue-500 via-amber-500 to-emerald-500" />
+                  <div className="h-7 w-1.5 rounded-full bg-linear-to-b from-blue-500 via-amber-500 to-emerald-500" />
                   <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide flex items-center gap-2.5">
                     <FiTrendingUp className="text-sky-400 text-xl" /> Competitive Programming Highlights
                   </h3>
@@ -232,13 +232,13 @@ const GitHubPRs = () => {
                           <span className="text-xs text-blue-300 font-mono block truncate">@{codingProfiles[0].handle}</span>
                         </div>
                       </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/40 shrink-0 whitespace-nowrap shadow-sm">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/40 shrink-0 whitespace-nowrap shadow-xs">
                         {liveStats.cfRank}
                       </span>
                     </div>
 
                     {/* Main Metric */}
-                    <div className="my-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                    <div className="my-4 p-4 rounded-xl bg-white/3 border border-white/5">
                       <div className="flex items-baseline justify-between text-xs mb-1">
                         <span className="text-gray-400 uppercase tracking-wider font-mono">Current Rating</span>
                         <span className="text-blue-400 font-medium">Peak: {codingProfiles[0].maxRating}</span>
@@ -267,7 +267,7 @@ const GitHubPRs = () => {
                     href={codingProfiles[0].link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 hover:border-blue-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm"
+                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 hover:border-blue-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-xs"
                   >
                     <span>View Codeforces Profile</span>
                     <FiExternalLink className="text-xs" />
@@ -294,13 +294,13 @@ const GitHubPRs = () => {
                           <span className="text-xs text-amber-300 font-mono block truncate">@{lc?.username ?? codingProfiles[1].handle}</span>
                         </div>
                       </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0 whitespace-nowrap shadow-sm flex items-center gap-1.5">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0 whitespace-nowrap shadow-xs flex items-center gap-1.5">
                         <FiAward className="text-amber-400" /> <StatValue loading={lcLoading} value={lc?.badge} width="5ch" />
                       </span>
                     </div>
 
                     {/* Main Metric */}
-                    <div className="my-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                    <div className="my-4 p-4 rounded-xl bg-white/3 border border-white/5">
                       <div className="flex items-baseline justify-between text-xs mb-1">
                         <span className="text-gray-400 uppercase tracking-wider font-mono">Contest Rating</span>
                         <span className="text-amber-400 font-medium">Top <StatValue loading={lcLoading} value={lc ? `${lc.topPercentage}%` : null} width="4ch" /> Worldwide</span>
@@ -336,7 +336,7 @@ const GitHubPRs = () => {
                     href={codingProfiles[1].link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/40 hover:border-amber-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm"
+                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/40 hover:border-amber-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-xs"
                   >
                     <span>View LeetCode Profile</span>
                     <FiExternalLink className="text-xs" />
@@ -363,13 +363,13 @@ const GitHubPRs = () => {
                           <span className="text-xs text-purple-300 font-mono block truncate">@{codingProfiles[2].handle}</span>
                         </div>
                       </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/40 shrink-0 whitespace-nowrap shadow-sm">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/40 shrink-0 whitespace-nowrap shadow-xs">
                         {liveStats.ccStars} Div 2
                       </span>
                     </div>
 
                     {/* Main Metric */}
-                    <div className="my-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                    <div className="my-4 p-4 rounded-xl bg-white/3 border border-white/5">
                       <div className="flex items-baseline justify-between text-xs mb-1">
                         <span className="text-gray-400 uppercase tracking-wider font-mono">Rating Score</span>
                         <span className="text-purple-400 font-medium">Rank #408</span>
@@ -398,7 +398,7 @@ const GitHubPRs = () => {
                     href={codingProfiles[2].link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/40 hover:border-purple-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm"
+                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/40 hover:border-purple-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-xs"
                   >
                     <span>View CodeChef Profile</span>
                     <FiExternalLink className="text-xs" />
@@ -425,13 +425,13 @@ const GitHubPRs = () => {
                           <span className="text-xs text-green-300 font-mono block truncate">@aggarwalkaran241</span>
                         </div>
                       </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-300 border border-green-500/40 shrink-0 whitespace-nowrap shadow-sm">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-300 border border-green-500/40 shrink-0 whitespace-nowrap shadow-xs">
                         Rank #{liveStats.gfgRank}
                       </span>
                     </div>
 
                     {/* Main Metric */}
-                    <div className="my-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                    <div className="my-4 p-4 rounded-xl bg-white/3 border border-white/5">
                       <div className="flex items-baseline justify-between text-xs mb-1">
                         <span className="text-gray-400 uppercase tracking-wider font-mono">Coding Score</span>
                         <span className="text-green-400 font-medium">{liveStats.gfgStreak}D POTD Streak</span>
@@ -460,7 +460,7 @@ const GitHubPRs = () => {
                     href="https://www.geeksforgeeks.org/profile/aggarwalkaran241"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-green-600/20 hover:bg-green-600 text-green-300 hover:text-white border border-green-500/40 hover:border-green-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm"
+                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-green-600/20 hover:bg-green-600 text-green-300 hover:text-white border border-green-500/40 hover:border-green-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-xs"
                   >
                     <span>View GeeksforGeeks Profile</span>
                     <FiExternalLink className="text-xs" />
@@ -487,13 +487,13 @@ const GitHubPRs = () => {
                           <span className="text-xs text-emerald-300 font-mono block truncate">User #225098</span>
                         </div>
                       </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0 whitespace-nowrap shadow-sm">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0 whitespace-nowrap shadow-xs">
                         100% C++
                       </span>
                     </div>
 
                     {/* Main Metric */}
-                    <div className="my-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                    <div className="my-4 p-4 rounded-xl bg-white/3 border border-white/5">
                       <div className="flex items-baseline justify-between text-xs mb-1">
                         <span className="text-gray-400 uppercase tracking-wider font-mono">Standard Solved</span>
                         <span className="text-emerald-400 font-medium">{liveStats.csesSubmissions} Submissions</span>
@@ -521,7 +521,7 @@ const GitHubPRs = () => {
                     href="https://cses.fi/user/225098"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 hover:border-emerald-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm"
+                    className="mt-2 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 hover:border-emerald-400 text-xs sm:text-sm font-medium transition-all duration-200 shadow-xs"
                   >
                     <span>View CSES User Profile</span>
                     <FiExternalLink className="text-xs" />
@@ -543,7 +543,7 @@ const GitHubPRs = () => {
             >
               {activeTab === 'all' && (
                 <div className="flex items-center gap-3 mb-7">
-                  <div className="h-7 w-1.5 rounded-full bg-gradient-to-b from-purple-500 to-indigo-500" />
+                  <div className="h-7 w-1.5 rounded-full bg-linear-to-b from-purple-500 to-indigo-500" />
                   <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide flex items-center gap-2.5">
                     <SiGithub className="text-purple-400 text-xl" /> GitHub Activity & Open Source Analytics
                   </h3>

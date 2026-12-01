@@ -20,8 +20,8 @@ const Hero = () => {
       <Spotlight className='top-10 left-full h-[80vh] w-[50vw]' fill='purple'/>
       <Spotlight className='top-28 left-80 h-[80vh] w-[50vw] ' fill='blue'/>
      
-      <div className="absolute inset-0 w-full h-full dark:bg-black-100 bg-white dark:bg-grid-white/[0.03] bg-grid-black/[0.2] flex items-center justify-center">
-        <div className="absolute pointer-events-none inset-0 w-full h-full flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]">
+      <div className="absolute inset-0 w-full h-full bg-black-100 bg-grid-faint flex items-center justify-center">
+        <div className="absolute pointer-events-none inset-0 w-full h-full flex items-center justify-center dark:bg-black-100 bg-white mask-[radial-gradient(ellipse_at_center,transparent_20%,black)]">
         </div>
       </div>
       
@@ -57,7 +57,7 @@ const Hero = () => {
             </div>
         </div>
 
-        <div className='relative w-[280px] h-[280px] md:w-[350px] md:h-[350px] lg:w-[400px] lg:h-[400px] mb-10 lg:mb-0 flex-shrink-0'>
+        <div className='relative w-[280px] h-[280px] md:w-[350px] md:h-[350px] lg:w-[400px] lg:h-[400px] mb-10 lg:mb-0 shrink-0'>
            <Image
              src='/images/karan-photo.jpeg'
              alt="Karan Aggarwal"

@@ -84,7 +84,7 @@ export const BentoGridItem = ({
   return (
     <div
       className={cn(
-        "row-span-1 relative overflow-hidden rounded-3xl group/bento hover:shadow-2xl hover:shadow-purple-500/10 transition duration-200 shadow-input dark:shadow-none flex flex-col justify-between space-y-4 border border-white/[0.1]",
+        "row-span-1 relative overflow-hidden rounded-3xl group/bento hover:shadow-2xl hover:shadow-purple-500/10 transition duration-200 shadow-input dark:shadow-none flex flex-col justify-between space-y-4 border border-white/10",
         className
       )}
       style={{
@@ -121,7 +121,7 @@ export const BentoGridItem = ({
         )}
 
         <div className={cn(titleClassName, 'group-hover/bento:translate-x-2 transition duration-200 relative md:h-full min-h-40 flex flex-col px-5 p-5 lg:p-10')}>
-          <div className="font-sans font-extralight text-[#c1c2d3] text-sm md:text-xs lg:text-base z-10">
+          <div className="font-sans font-extralight text-white-200 text-sm md:text-xs lg:text-base z-10">
             {description}
           </div>
           {typeof title === 'string' ? (
@@ -133,13 +133,13 @@ export const BentoGridItem = ({
           {id === 2 ? (
             <div className="mt-4 z-10 flex gap-3">
                 {link && (
-                    <a href={link} target="_blank" rel="noopener noreferrer" aria-label="LeetCode profile" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/[0.1] hover:scale-105 transition-transform">
+                    <a href={link} target="_blank" rel="noopener noreferrer" aria-label="LeetCode profile" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/10 hover:scale-105 transition-transform">
                         <SiLeetcode className="text-3xl text-white" />
                         <FaLocationArrow className="text-lg text-white" />
                     </a>
                 )}
                 {link2 && (
-                    <a href={link2} target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/[0.1] hover:scale-105 transition-transform">
+                    <a href={link2} target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile" className="flex items-center gap-2 p-4 bg-[#10132E] rounded-lg border border-white/10 hover:scale-105 transition-transform">
                         <SiCodeforces className="text-3xl text-white" />
                         <FaLocationArrow className="text-lg text-white" />
                     </a>
@@ -153,7 +153,7 @@ export const BentoGridItem = ({
                         title={linkText || "View Proof"} 
                         icon={<FaLocationArrow />}
                         position="right"
-                        otherClasses="!bg-[#161a31]"
+                        otherClasses="bg-[#161a31]!"
                     />
                 </a>
                 {link2 && (
@@ -162,7 +162,7 @@ export const BentoGridItem = ({
                             title={linkText2 || "View Proof"} 
                             icon={<FaLocationArrow />}
                             position="right"
-                            otherClasses="!bg-[#161a31]"
+                            otherClasses="bg-[#161a31]!"
                         />
                     </a>
                 )}
@@ -196,7 +196,7 @@ export const BentoGridItem = ({
               <MagicButton title={copied ? 'Email Copied' : 'Copy my Email'}
                 icon={<IoCopyOutline />}
                 position="left"
-                otherClasses="!bg-[#161a31]"
+                otherClasses="bg-[#161a31]!"
                 handleClick={handleCopy}
               />
             </div>

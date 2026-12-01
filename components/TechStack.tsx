@@ -25,7 +25,7 @@ export function TechStack() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: groupIndex * 0.08, ease: "easeOut" }}
-            className={`rounded-2xl border border-purple/30 bg-gradient-to-br from-purple/10 to-blue-500/10 backdrop-blur-sm p-5 hover:border-purple/60 transition-colors duration-300 ${
+            className={`rounded-2xl border border-purple/30 bg-linear-to-br from-purple/10 to-blue-500/10 backdrop-blur-xs p-5 hover:border-purple/60 transition-colors duration-300 ${
               group.title === "Backend & Databases" ? "lg:row-span-2" : ""
             }`}
           >
@@ -36,7 +36,7 @@ export function TechStack() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="px-3 py-1.5 rounded-lg text-xs sm:text-sm text-neutral-200 bg-[#10132E] border border-white/[0.08] hover:border-purple/60 transition-colors"
+                  className="px-3 py-1.5 rounded-lg text-xs sm:text-sm text-neutral-200 bg-[#10132E] border border-white/8 hover:border-purple/60 transition-colors"
                 >
                   {item}
                 </li>
@@ -68,7 +68,7 @@ export function TechStack() {
               className="group relative aspect-square"
             >
               {/* Square Container */}
-              <div className="relative w-full h-full rounded-lg overflow-hidden bg-gradient-to-br from-purple/20 to-blue-500/20 backdrop-blur-sm border-2 border-purple/30 group-hover:border-purple group-hover:shadow-xl group-hover:shadow-purple/50 transition-all duration-300">
+              <div className="relative w-full h-full rounded-lg overflow-hidden bg-linear-to-br from-purple/20 to-blue-500/20 backdrop-blur-xs border-2 border-purple/30 group-hover:border-purple group-hover:shadow-xl group-hover:shadow-purple/50 transition-all duration-300">
                 
                 {/* Tech Logo - Full Fill */}
                 <div className="absolute inset-0">
@@ -81,10 +81,10 @@ export function TechStack() {
                 </div>
 
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-purple/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-linear-to-br from-purple/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 
                 {/* Shine effect */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-linear-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             </m.div>
           ))}

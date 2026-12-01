@@ -15,7 +15,7 @@ export function ResumeButton({ className }: { className?: string }) {
       rel="noopener noreferrer"
       aria-label="Open resume in a new tab"
       className={cn(
-        'relative inline-flex h-12 w-full overflow-hidden rounded-lg p-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-purple md:w-60',
+        'relative inline-flex h-12 w-full overflow-hidden rounded-lg p-px focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple md:w-60',
         className
       )}
     >

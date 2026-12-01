@@ -30,7 +30,7 @@ export const PinContainer = ({
         className={cn(
           "relative rounded-2xl p-4 sm:p-5",
           "bg-[#0e1026]/90 backdrop-blur-md",
-          "border border-white/[0.08]",
+          "border border-white/8",
           "shadow-[0_8px_24px_rgba(0,0,0,0.4)]",
           "transition-all duration-300 ease-out",
           "hover:-translate-y-2 hover:scale-[1.015]",
@@ -43,13 +43,13 @@ export const PinContainer = ({
       >
         {/* Subtle top border highlight that glows slightly on hover */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-500/40 to-transparent opacity-0 group-hover/pin:opacity-100 transition-opacity duration-300"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-purple-500/40 to-transparent opacity-0 group-hover/pin:opacity-100 transition-opacity duration-300"
           aria-hidden="true"
         />
 
         {/* Subtle radial glow background on hover */}
         <div
-          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover/pin:opacity-100 transition-opacity duration-300 bg-gradient-to-b from-white/[0.04] via-purple-500/[0.02] to-transparent"
+          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover/pin:opacity-100 transition-opacity duration-300 bg-linear-to-b from-white/4 via-purple-500/2 to-transparent"
           aria-hidden="true"
         />
 
@@ -92,7 +92,7 @@ export const PinPerspective = ({ title }: { title?: string }) => {
       )}
       aria-hidden="true"
     >
-      <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0b0d1b]/95 border border-white/[0.15] shadow-lg backdrop-blur-md whitespace-nowrap">
+      <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0b0d1b]/95 border border-white/15 shadow-lg backdrop-blur-md whitespace-nowrap">
         <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
         <span className="text-[11px] font-mono text-slate-300 font-medium tracking-tight">
           {displayTitle}
