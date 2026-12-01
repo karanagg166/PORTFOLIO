@@ -45,7 +45,10 @@ const ProjectCarousel = ({ images, title }: CarouselProps) => {
   const handlePointerUp = (e: React.PointerEvent) => {
     if (touchStartX.current === null) return
     const delta = touchStartX.current - e.clientX
-    if (Math.abs(delta) > 40) delta > 0 ? next() : prev()
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) next()
+      else prev()
+    }
     touchStartX.current = null
   }
 

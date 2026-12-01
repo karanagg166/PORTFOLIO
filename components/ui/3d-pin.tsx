@@ -56,18 +56,12 @@ export const PinContainer = ({
         <div className="relative z-10 w-full">{children}</div>
       </div>
 
-      {title && <PinPerspective title={title} href={href} />}
+      {title && <PinPerspective title={title} />}
     </Link>
   );
 };
 
-export const PinPerspective = ({
-  title,
-  href,
-}: {
-  title?: string;
-  href?: string;
-}) => {
+export const PinPerspective = ({ title }: { title?: string }) => {
   if (!title) return null;
 
   let displayTitle = title;

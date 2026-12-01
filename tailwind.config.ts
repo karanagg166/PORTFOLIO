@@ -1,11 +1,19 @@
 import type { Config } from "tailwindcss";
+import type { PluginAPI } from "tailwindcss/types/config";
+import svgToDataUri from "mini-svg-data-uri";
+import tailwindcssAnimate from "tailwindcss-animate";
 
-const svgToDataUri = require("mini-svg-data-uri");
+type ColorTree = { [key: string]: string | ColorTree };
 
-const colors = require("tailwindcss/colors");
-const {
-  default: flattenColorPalette,
-} = require("tailwindcss/lib/util/flattenColorPalette");
+/** Flattens { blue: { 100: "#..." } } into { "blue-100": "#..." }. */
+function flattenColorPalette(colors: ColorTree, prefix = ""): Record<string, string> {
+  return Object.entries(colors).reduce<Record<string, string>>((acc, [key, value]) => {
+    const name = key === "DEFAULT" ? prefix.replace(/-$/, "") : `${prefix}${key}`;
+    if (typeof value === "string") acc[name] = value;
+    else Object.assign(acc, flattenColorPalette(value, `${name}-`));
+    return acc;
+  }, {});
+}
 
 const config = {
   darkMode: ["class"],
@@ -166,42 +174,20 @@ const config = {
     },
   },
   plugins: [
-    require("tailwindcss-animate"),
-    addVariablesForColors,
-    function ({ matchUtilities, theme }: any) {
+    tailwindcssAnimate,
+    function ({ matchUtilities, theme }: PluginAPI) {
       matchUtilities(
         {
-          "bg-grid": (value: any) => ({
+          "bg-grid": (value: string) => ({
             backgroundImage: `url("${svgToDataUri(
               `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="100" height="100" fill="none" stroke="${value}"><path d="M0 .5H31.5V32"/></svg>`
             )}")`,
           }),
-          "bg-grid-small": (value: any) => ({
-            backgroundImage: `url("${svgToDataUri(
-              `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="8" height="8" fill="none" stroke="${value}"><path d="M0 .5H31.5V32"/></svg>`
-            )}")`,
-          }),
-          "bg-dot": (value: any) => ({
-            backgroundImage: `url("${svgToDataUri(
-              `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" fill="none"><circle fill="${value}" id="pattern-circle" cx="10" cy="10" r="1.6257413380501518"></circle></svg>`
-            )}")`,
-          }),
         },
-        { values: flattenColorPalette(theme("backgroundColor")), type: "color" }
+        { values: flattenColorPalette(theme("backgroundColor") as ColorTree), type: "color" }
       );
     },
   ],
 } satisfies Config;
-
-function addVariablesForColors({ addBase, theme }: any) {
-  let allColors = flattenColorPalette(theme("colors"));
-  let newVars = Object.fromEntries(
-    Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
-  );
-
-  addBase({
-    ":root": newVars,
-  });
-}
 
 export default config;
